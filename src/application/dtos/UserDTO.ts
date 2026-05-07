@@ -3,3 +3,9 @@ export interface CreateUserDTO{
     user:string;
     password:string;
 }
+
+export interface LoginUserDto{
+    user:string;
+    password:string;
+
+}

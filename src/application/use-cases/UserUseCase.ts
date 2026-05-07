@@ -2,7 +2,8 @@ import { UserRepository } from "../../domain/repositories/UserRepository.js";
 
 import { User } from "../../domain/entities/User.js";
 
-import { CreateUserDTO } from "../dtos/UserDTO.js";
+import { CreateUserDTO , LoginUserDto} from "../dtos/UserDTO.js";
+
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 
@@ -31,11 +32,11 @@ export class UserUseCases{
 
     }
 
-    async login(user:string, password:string){
-        const usuario = await this.userRepository.findByUser(user);
+    async login(data:LoginUserDto){
+        const usuario = await this.userRepository.findByUser(data.user);
         if (!usuario) throw new AppError('Credenciales inválidas', 401);
 
-        const passwordValido = await bcrypt.compare(password, usuario.password);
+        const passwordValido = await bcrypt.compare(data.password, usuario.password);
         if (!passwordValido) throw new AppError('Credenciales inválidas', 401);
 
 
